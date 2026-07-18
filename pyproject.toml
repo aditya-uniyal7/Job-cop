@@ -1,0 +1,10 @@
+[project]
+name = "resume-matcher"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "langchain-community>=0.4.2",
+    "pymupdf>=1.28.0",
+]
