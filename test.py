@@ -20,5 +20,20 @@ app=graph.compile()
 result = app.invoke({"message": "John"})
 print(result)"""
 
-ar=[1,2,3,4,5,6,6,7]
-x=list(map(a:a+1,ar))
+from typing import TypedDict
+from langgraph.graph import StateGraph,START,END
+
+class homework(TypedDict):
+    message:str
+
+def message(state:homework):
+    state["message"]="r u  "+ state["message"]+"? , how are you?"
+    return state
+graph=StateGraph(homework)
+graph.add_node("message",message)
+graph.add_edge(START,"message")
+graph.add_edge("message",END)
+
+builder=graph.compile()
+final=builder.invoke({"message":"ADITYA"})
+print(final["message"])

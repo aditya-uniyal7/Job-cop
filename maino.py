@@ -1,11 +1,8 @@
-from Extractor.resume_extract import extract_resume
-from Extractor.job_extracter import extract_jobs
-from Matcher.matcher import match_skills
-resume = extract_resume("Resume/Aditya.pdf")
+from graph import graph
 
-print(resume)
-
-job_text = """
+initial_state = {
+    "resume_path": "Resume/Aditya.pdf",
+    "job_path": """
 Backend Python Developer
 
 Company: Microsoft
@@ -27,13 +24,9 @@ Education:
 Bachelor's Degree
 """
 
-job = extract_jobs(job_text)
 
-print(job)
+}
 
+result = graph.invoke(initial_state)
 
-
-
-result = match_skills(resume, job)
-
-print( result)
+print(result)
